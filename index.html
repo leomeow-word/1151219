@@ -178,6 +178,25 @@
     .footer-brand { color: white; font-weight: 800; letter-spacing: .14em; }
     .back-top { color: var(--orange-light); }
 
+
+    /* Real project images */
+    .hero-photo { min-height: 430px; overflow: visible; }
+    .hero-photo img { display:block; width:100%; height:410px; object-fit:cover; border:8px solid rgba(255,255,255,.13); box-shadow:0 35px 90px rgba(0,0,0,.35); }
+    .hero-photo-shade { position:absolute; inset:8px; pointer-events:none; background:linear-gradient(90deg,rgba(16,31,53,.22),transparent 70%),linear-gradient(0deg,rgba(16,31,53,.35),transparent 50%); }
+    .hero-photo-label { position:absolute; left:25px; bottom:42px; color:white; font-size:.7rem; letter-spacing:.2em; text-shadow:0 2px 10px #000; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .gallery-item { margin:0; overflow:hidden; background:white; border:1px solid var(--line); }
+    .gallery-item button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+    .gallery-item img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .35s ease; }
+    .gallery-item button:hover img { transform:scale(1.045); }
+    .gallery-item figcaption { padding:12px 14px 14px; color:#536174; font-size:.82rem; }
+    .gallery-note { margin-top:18px; color:#7a8797; font-size:.78rem; }
+    .lightbox { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(5,12,22,.92); }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(1100px,95vw); max-height:85vh; object-fit:contain; box-shadow:0 20px 70px rgba(0,0,0,.45); }
+    .lightbox-close { position:absolute; top:18px; right:24px; width:44px; height:44px; border:1px solid rgba(255,255,255,.45); border-radius:50%; background:transparent; color:white; font-size:1.6rem; cursor:pointer; }
+    .lightbox-caption { position:absolute; bottom:18px; color:white; font-size:.85rem; text-align:center; }
+
     @media (max-width: 900px) {
       .nav-links { gap: 15px; font-size: .82rem; }
       .nav-cta { display: none; }
@@ -186,6 +205,9 @@
       .about-grid { gap: 40px; }
       .process-grid { grid-template-columns: repeat(3,1fr); }
       .contact-grid { gap: 35px; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .hero-photo { min-height:300px; }
+      .hero-photo img { height:290px; }
     }
     @media (max-width: 680px) {
       .container { width: min(100% - 36px, 540px); }
@@ -245,6 +267,7 @@
         <a href="#product">產品特色</a>
         <a href="#service">工程服務</a>
         <a href="#cases">工程案例</a>
+        <a href="#gallery">照片集</a>
         <a href="#partner">合作夥伴</a>
       </nav>
       <a class="btn btn-primary nav-cta" href="#contact">預約洽詢 ↗</a>
@@ -265,15 +288,10 @@
           </div>
           <div class="hero-note">PRODUCT · ENGINEERING · PARTNERSHIP</div>
         </div>
-        <div class="hero-visual" aria-label="電動摺疊門示意圖">
-          <div class="door-stage">
-            <div class="door-frame">
-              <div class="door-leaf left"><i class="door-slat one"></i><i class="door-slat two"></i><i class="door-slat three"></i></div>
-              <div class="door-leaf right"><i class="door-slat four"></i><i class="door-slat five"></i><i class="door-slat six"></i></div>
-              <span class="hinge"></span>
-            </div>
-            <div class="stage-caption">FOLDING DOOR / CONCEPT VISUAL</div>
-          </div>
+        <div class="hero-visual hero-photo" aria-label="斯麥特電動摺疊門實際工程照片">
+          <img src="assets/images/4914966278744997865.0d0f77ee68ab01e0bf20e2688a1413cb.23081205.JPG" alt="黑色橫百葉電動摺疊門夜間實際案例">
+          <div class="hero-photo-shade"></div>
+          <div class="hero-photo-label">SMARTE / REAL PROJECT</div>
           <div class="hero-tag"><small>SMART SPACE SOLUTION</small>電動摺疊門整合服務</div>
         </div>
       </div>
@@ -382,6 +400,28 @@
       </div>
     </section>
 
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">REAL PROJECT GALLERY</div>
+          <h2>實際工程照片。</h2>
+          <p>以下展示目前已上傳的工程照片。圖片以獨立 JPG 檔案存放，網站透過相對路徑載入，不會嵌入 HTML。</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/4914966278744997865.0d0f77ee68ab01e0bf20e2688a1413cb.23081205.JPG" data-caption="黑色橫百葉摺疊門｜夜間實景"><img src="assets/images/4914966278744997865.0d0f77ee68ab01e0bf20e2688a1413cb.23081205.JPG" alt="黑色橫百葉摺疊門夜間實景" loading="lazy"></button><figcaption>黑色橫百葉摺疊門｜夜間實景</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/4914966278744997865.79e6c14de78bb2c8f86a95915a99d5f0.23081205.JPG" data-caption="黑色百葉摺疊門｜住宅實景"><img src="assets/images/4914966278744997865.79e6c14de78bb2c8f86a95915a99d5f0.23081205.JPG" alt="黑色百葉摺疊門住宅實景" loading="lazy"></button><figcaption>黑色百葉摺疊門｜住宅實景</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/4914966278744997865.a989c7ffe2dcfc256d0163c992580b9b.23081205.JPG" data-caption="木紋門片摺疊門｜完工實景"><img src="assets/images/4914966278744997865.a989c7ffe2dcfc256d0163c992580b9b.23081205.JPG" alt="木紋門片摺疊門完工實景" loading="lazy"></button><figcaption>木紋門片摺疊門｜完工實景</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/4914966278744997865.a294972af40dc36b788b51e5d1b85e5d.23081205.JPG" data-caption="雙色百葉門｜現場紀錄"><img src="assets/images/4914966278744997865.a294972af40dc36b788b51e5d1b85e5d.23081205.JPG" alt="雙色百葉門現場紀錄" loading="lazy"></button><figcaption>雙色百葉門｜現場紀錄</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/IMG_1175.JPG" data-caption="既有出入口現場環境"><img src="assets/images/IMG_1175.JPG" alt="既有出入口現場環境" loading="lazy"></button><figcaption>既有出入口現場環境</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/IMG_1173.JPG" data-caption="木紋橫板摺疊門｜完工實景"><img src="assets/images/IMG_1173.JPG" alt="木紋橫板摺疊門完工實景" loading="lazy"></button><figcaption>木紋橫板摺疊門｜完工實景</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/IMG_1377.JPG" data-caption="深色框架木紋直柵門｜完工實景"><img src="assets/images/IMG_1377.JPG" alt="深色框架木紋直柵門完工實景" loading="lazy"></button><figcaption>深色框架木紋直柵門｜完工實景</figcaption></figure>
+          <figure class="gallery-item"><button type="button" class="gallery-open" data-full="assets/images/IMG_1411.JPG" data-caption="木紋直柵摺疊門｜日照實景"><img src="assets/images/IMG_1411.JPG" alt="木紋直柵摺疊門日照實景" loading="lazy"></button><figcaption>木紋直柵摺疊門｜日照實景</figcaption></figure>
+        </div>
+        <p class="gallery-note">點擊照片可放大檢視。另有一張尚未分類的上傳圖片先保留在 GitHub，待確認內容後再加入展示。</p>
+      </div>
+    </section>
+
     <section class="section" id="partner">
       <div class="container">
         <div class="partner-banner">
@@ -428,6 +468,13 @@
     </section>
   </main>
 
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="工程照片放大檢視">
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉照片">×</button>
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
   <footer>
     <div class="container footer-inner">
       <div><span class="footer-brand">SMARTE</span>　斯麥特電動摺疊門</div>
@@ -455,6 +502,32 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll(".gallery-open").forEach(button => {
+      button.addEventListener("click", () => {
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = button.dataset.caption || "工程照片";
+        lightboxCaption.textContent = button.dataset.caption || "";
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
 
     document.getElementById("contactForm").addEventListener("submit", event => {
       event.preventDefault();
