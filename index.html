@@ -1,1 +1,476 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101f35">
+  <meta name="description" content="SMARTE 斯麥特電動摺疊門，整合產品規劃、現場丈量、工程施工與售後服務。">
+  <title>SMARTE 斯麥特｜電動摺疊門・整合工程服務</title>
+  <style>
+    :root {
+      --navy: #101f35;
+      --navy-2: #172b46;
+      --orange: #f28b32;
+      --orange-light: #ffb36e;
+      --ink: #1b2735;
+      --muted: #687587;
+      --paper: #f5f7fa;
+      --line: #e2e7ed;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(16,31,53,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--white);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .eyebrow { color: var(--orange); font-size: .78rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .section { padding: 104px 0; }
+    .section-head { max-width: 680px; margin-bottom: 44px; }
+    .section-head h2 { margin: 10px 0 14px; color: var(--navy); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.2; letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 0 22px; border: 1px solid transparent; border-radius: 7px;
+      font-weight: 750; cursor: pointer; transition: .2s ease;
+    }
+    .btn-primary { background: var(--orange); color: #172337; }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,.45); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-dark:hover { background: #243b5a; transform: translateY(-2px); }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(226,231,237,.8); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+    .brand-mark { width: 45px; height: 45px; display: block; }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name strong { color: var(--navy); font-size: 1.18rem; letter-spacing: .12em; }
+    .brand-name span { color: #738093; font-size: .66rem; letter-spacing: .12em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #455367; font-size: .9rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { min-height: 43px; padding: 0 17px; font-size: .88rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--navy); font-size: 1.35rem; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; color: white; background: var(--navy); }
+    .hero::before { content: ""; position: absolute; width: 650px; height: 650px; right: -180px; top: -270px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02); }
+    .hero-grid { min-height: 650px; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 35px; padding-top: 65px; padding-bottom: 65px; position: relative; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-copy .eyebrow { color: var(--orange-light); }
+    .hero h1 { margin: 18px 0 22px; max-width: 620px; font-size: clamp(2.8rem, 5.6vw, 5.2rem); line-height: 1.12; letter-spacing: -.055em; }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy p { max-width: 510px; color: #c3cedb; font-size: 1.06rem; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: #9eacbd; font-size: .82rem; }
+    .hero-note::before { content: ""; width: 35px; height: 2px; background: var(--orange); }
+    .hero-visual { position: relative; min-height: 460px; display: grid; place-items: center; }
+    .door-stage { position: relative; width: min(100%, 570px); height: 390px; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015)); border-radius: 5px; box-shadow: 0 35px 90px rgba(0,0,0,.28); }
+    .door-stage::before { content: "SMARTE / FOLDING SYSTEM"; position: absolute; top: 18px; left: 22px; color: rgba(255,255,255,.45); font-size: .62rem; letter-spacing: .2em; }
+    .door-frame { position: absolute; left: 12%; right: 12%; top: 19%; bottom: 14%; border: 7px solid #d4dce5; border-bottom-width: 9px; perspective: 900px; }
+    .door-leaf { position: absolute; top: 0; bottom: 0; width: 50%; border: 5px solid #f0f3f6; background: linear-gradient(110deg, #203a58, #13243b); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+    .door-leaf.left { left: 0; transform-origin: right center; transform: skewY(-7deg) scaleX(.94); }
+    .door-leaf.right { right: 0; transform-origin: left center; transform: skewY(7deg) scaleX(.94); }
+    .door-leaf::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.22); }
+    .door-slat { position: absolute; top: 13%; bottom: 13%; width: 5px; background: var(--orange); opacity: .95; }
+    .door-slat.one { left: 20%; } .door-slat.two { left: 27%; } .door-slat.three { left: 34%; }
+    .door-slat.four { right: 20%; } .door-slat.five { right: 27%; } .door-slat.six { right: 34%; }
+    .hinge { position: absolute; z-index: 3; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); transform: translate(-50%,-50%); box-shadow: 0 0 0 7px rgba(242,139,50,.18); }
+    .stage-caption { position: absolute; right: 20px; bottom: 17px; color: rgba(255,255,255,.55); font-size: .68rem; letter-spacing: .14em; }
+    .hero-tag { position: absolute; right: -8px; bottom: 18px; padding: 16px 20px; background: var(--orange); color: var(--navy); font-weight: 850; box-shadow: var(--shadow); }
+    .hero-tag small { display: block; font-size: .65rem; letter-spacing: .12em; }
+
+    /* Proof strip */
+    .proof-strip { background: #f0f3f7; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .proof-item { padding: 26px 20px; border-right: 1px solid #dce2e9; }
+    .proof-item:last-child { border: 0; }
+    .proof-item strong { display: block; color: var(--navy); font-size: 1.02rem; }
+    .proof-item span { color: var(--muted); font-size: .82rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+    .about-visual { min-height: 440px; position: relative; background: var(--navy); overflow: hidden; border-radius: 4px; }
+    .about-visual::before { content: ""; position: absolute; width: 310px; height: 310px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; left: -85px; top: -100px; box-shadow: 0 0 0 50px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02); }
+    .about-visual .big-word { position: absolute; left: 30px; bottom: 18px; color: rgba(255,255,255,.08); font-size: clamp(4rem, 10vw, 8rem); font-weight: 900; letter-spacing: -.08em; }
+    .about-visual .orange-line { position: absolute; left: 48px; top: 70px; width: 5px; height: 170px; background: var(--orange); }
+    .about-visual .about-statement { position: absolute; left: 78px; top: 82px; max-width: 260px; color: white; font-size: 2rem; font-weight: 800; line-height: 1.35; }
+    .about-visual .about-statement span { color: var(--orange); }
+    .about-copy h2 { margin: 12px 0 20px; color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.22; letter-spacing: -.04em; }
+    .about-copy > p { color: var(--muted); }
+    .value-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 32px; }
+    .value { border-top: 2px solid var(--orange); padding-top: 13px; }
+    .value strong { display: block; color: var(--navy); }
+    .value span { color: var(--muted); font-size: .83rem; }
+
+    /* Product */
+    .product-section { background: var(--paper); }
+    .product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .product-card { min-height: 250px; padding: 30px; background: white; border: 1px solid var(--line); transition: .25s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: transparent; }
+    .card-number { color: var(--orange); font-size: .78rem; font-weight: 850; letter-spacing: .16em; }
+    .product-card h3 { color: var(--navy); margin: 24px 0 10px; font-size: 1.28rem; }
+    .product-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .product-footnote { margin-top: 25px; color: #7a8797; font-size: .78rem; }
+
+    /* Services */
+    .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service { padding: 28px 22px 32px 0; }
+    .service + .service { padding-left: 22px; border-left: 1px solid var(--line); }
+    .service-icon { width: 42px; height: 42px; display: grid; place-items: center; color: var(--orange); background: #fff1e5; border-radius: 50%; font-weight: 900; }
+    .service h3 { color: var(--navy); margin: 18px 0 8px; font-size: 1.12rem; }
+    .service p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    /* Process */
+    .process-section { background: var(--navy); color: white; }
+    .process-section .section-head h2 { color: white; }
+    .process-section .section-head p { color: #aebaca; }
+    .process-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+    .process-step { position: relative; padding: 24px 18px; border-top: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.045); }
+    .process-step .num { color: var(--orange); font-size: .8rem; font-weight: 850; letter-spacing: .15em; }
+    .process-step h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+    .process-step p { margin: 0; color: #aebaca; font-size: .82rem; }
+
+    /* Case */
+    .case-card { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); }
+    .case-art { min-height: 380px; display: grid; place-items: center; padding: 35px; background: #e9edf2; }
+    .case-art-inner { width: 100%; max-width: 430px; height: 260px; position: relative; background: linear-gradient(135deg,#c5ced8,#eef1f4); border: 12px solid #fff; box-shadow: 0 20px 40px rgba(16,31,53,.12); }
+    .case-art-inner::before { content: ""; position: absolute; left: 12%; right: 12%; top: 10%; bottom: 10%; border: 6px solid #233b57; background: linear-gradient(90deg,#1b3049 49%,#344c68 50%); }
+    .case-art-inner::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--orange); border-radius: 50%; transform: translate(-50%,-50%); }
+    .case-content { padding: 55px; }
+    .case-content h3 { color: var(--navy); font-size: 1.8rem; line-height: 1.3; margin: 12px 0; }
+    .case-content p { color: var(--muted); }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .case-tags span { padding: 6px 11px; color: #536174; background: white; border: 1px solid var(--line); border-radius: 30px; font-size: .75rem; }
+
+    /* B2B banner */
+    .partner-banner { padding: 58px; display: flex; align-items: center; justify-content: space-between; gap: 30px; background: #f2f4f7; }
+    .partner-banner h2 { margin: 8px 0; color: var(--navy); font-size: clamp(1.7rem,3vw,2.5rem); }
+    .partner-banner p { margin: 0; color: var(--muted); }
+
+    /* Contact */
+    .contact-section { background: var(--navy); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .contact-section .section-head h2 { color: white; }
+    .contact-section .section-head p { color: #b3bfcd; }
+    .contact-detail { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); color: #c1cbd7; font-size: .9rem; }
+    .contact-form { padding: 30px; background: white; color: var(--ink); border-radius: 5px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 7px; color: #455367; font-size: .82rem; font-weight: 750; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 13px; border: 1px solid #dce2e9; border-radius: 5px; outline: none; background: #fbfcfd; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,139,50,.12); }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .form-hint { color: #8290a0; font-size: .72rem; margin: 12px 0 0; }
+    .form-status { display: none; padding: 12px; margin-top: 14px; background: #fff3e8; color: #7b471d; font-size: .82rem; border-radius: 4px; }
+
+    footer { padding: 28px 0; background: #0b1728; color: #9eacbd; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: white; font-weight: 800; letter-spacing: .14em; }
+    .back-top { color: var(--orange-light); }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; font-size: .82rem; }
+      .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: 1fr; padding-top: 75px; }
+      .hero-visual { min-height: 400px; }
+      .about-grid { gap: 40px; }
+      .process-grid { grid-template-columns: repeat(3,1fr); }
+      .contact-grid { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 540px); }
+      .section { padding: 72px 0; }
+      .nav { height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; padding: 18px 24px 24px; flex-direction: column; align-items: stretch; gap: 0; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 15px 25px rgba(16,31,53,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; }
+      .hero-grid { min-height: auto; padding-top: 65px; padding-bottom: 45px; }
+      .hero h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
+      .hero-visual { min-height: 310px; }
+      .door-stage { height: 270px; }
+      .door-frame { border-width: 5px; }
+      .door-leaf { border-width: 3px; }
+      .hero-tag { right: 0; bottom: 0; padding: 10px 14px; font-size: .82rem; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .proof-item { padding: 18px 12px; border-bottom: 1px solid #dce2e9; }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: 0; }
+      .about-grid, .case-card, .contact-grid { grid-template-columns: 1fr; }
+      .about-visual { min-height: 330px; }
+      .about-copy h2 { font-size: 2.2rem; }
+      .value-list { gap: 15px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-card { min-height: auto; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .service { padding: 22px 12px 22px 0; }
+      .service + .service { padding-left: 12px; }
+      .service:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .service:nth-child(4) { border-top: 1px solid var(--line); }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .case-art { min-height: 280px; }
+      .case-content { padding: 30px 24px; }
+      .partner-banner { padding: 30px 24px; flex-direction: column; align-items: flex-start; }
+      .contact-form { padding: 22px 17px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="SMARTE 斯麥特首頁">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="SMARTE 摺疊門標誌">
+          <path d="M9 8V56" stroke="#101f35" stroke-width="5" stroke-linecap="square"/>
+          <path d="M13 12H31V52H13Z" fill="none" stroke="#101f35" stroke-width="3"/>
+          <path d="M34 12L53 17V47L34 52Z" fill="none" stroke="#101f35" stroke-width="3"/>
+          <path d="M18 17V47M24 17V47M40 18V46M46 20V44" stroke="#f28b32" stroke-width="2.5"/>
+          <path d="M31 12L34 12M31 52L34 52" stroke="#f28b32" stroke-width="3"/>
+        </svg>
+        <span class="brand-name"><strong>SMARTE</strong><span>斯麥特電動摺疊門</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="#about">品牌介紹</a>
+        <a href="#product">產品特色</a>
+        <a href="#service">工程服務</a>
+        <a href="#cases">工程案例</a>
+        <a href="#partner">合作夥伴</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#contact">預約洽詢 ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">SMARTE · ELECTRIC FOLDING DOOR</div>
+          <h1>讓出入口，<br><em>更自由。</em></h1>
+          <p>從產品規劃、現場丈量到工程施工與售後服務，整合電動摺疊門的每一個環節，讓空間使用更有效率。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">洽詢產品與工程 <span>↗</span></a>
+            <a class="btn btn-outline" href="#product">了解產品特色</a>
+          </div>
+          <div class="hero-note">PRODUCT · ENGINEERING · PARTNERSHIP</div>
+        </div>
+        <div class="hero-visual" aria-label="電動摺疊門示意圖">
+          <div class="door-stage">
+            <div class="door-frame">
+              <div class="door-leaf left"><i class="door-slat one"></i><i class="door-slat two"></i><i class="door-slat three"></i></div>
+              <div class="door-leaf right"><i class="door-slat four"></i><i class="door-slat five"></i><i class="door-slat six"></i></div>
+              <span class="hinge"></span>
+            </div>
+            <div class="stage-caption">FOLDING DOOR / CONCEPT VISUAL</div>
+          </div>
+          <div class="hero-tag"><small>SMART SPACE SOLUTION</small>電動摺疊門整合服務</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="服務範圍">
+      <div class="container proof-grid">
+        <div class="proof-item"><strong>產品規劃</strong><span>從需求出發，確認合適方案</span></div>
+        <div class="proof-item"><strong>現場丈量</strong><span>依實際環境評估與規劃</span></div>
+        <div class="proof-item"><strong>工程施工</strong><span>重視安裝品質與細節</span></div>
+        <div class="proof-item"><strong>售後服務</strong><span>持續提供維修與技術支援</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="orange-line"></div>
+          <div class="about-statement">不只是一扇門，<br>更是空間的<br><span>解決方案。</span></div>
+          <div class="big-word">SMARTE</div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">ABOUT SMARTE</div>
+          <h2>整合產品與工程，<br>讓每個細節都有解法。</h2>
+          <p>SMARTE 斯麥特以電動摺疊門為核心，從使用需求與現場條件出發，整合產品、工程與合作供應。無論是一般住宅、店面空間，或工程端的產品需求，都能從前期溝通開始逐步規劃。</p>
+          <p>我們重視的不只是設備本身，也包含丈量評估、施工品質、使用安全與後續維護。</p>
+          <div class="value-list">
+            <div class="value"><strong>空間效率</strong><span>以摺疊收納方式，減少門體開啟所需空間。</span></div>
+            <div class="value"><strong>需求導向</strong><span>依現場尺寸與使用情境評估方案。</span></div>
+            <div class="value"><strong>工程整合</strong><span>串接產品規劃、安裝與現場施工。</span></div>
+            <div class="value"><strong>持續服務</strong><span>提供後續維修與技術協助。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-section" id="product">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">PRODUCT FEATURES</div>
+          <h2>為出入口，重新思考空間運用。</h2>
+          <p>電動摺疊門透過門片折疊與收納，提供不同於傳統橫拉門的開啟方式。實際配置仍須依現場條件與產品規格確認。</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card"><div class="card-number">01 / SPACE</div><h3>節省收納空間</h3><p>門片向側邊折疊收納，適合希望改善出入口開啟與收納空間的場域。</p></article>
+          <article class="product-card"><div class="card-number">02 / DESIGN</div><h3>兼顧外觀與隱密</h3><p>可依空間需求規劃門片形式與視覺呈現，讓出入口兼顧整體外觀與遮蔽需求。</p></article>
+          <article class="product-card"><div class="card-number">03 / OPERATION</div><h3>電動化操作</h3><p>以電動控制方式開啟與關閉，減少日常操作負擔，提升使用便利性。</p></article>
+          <article class="product-card"><div class="card-number">04 / ADAPTABILITY</div><h3>依現場條件評估</h3><p>針對出入口尺寸、地面高低差與安裝環境進行丈量，確認可行的施工方式。</p></article>
+          <article class="product-card"><div class="card-number">05 / SAFETY</div><h3>重視使用安全</h3><p>依使用環境與需求討論控制及安全配置，實際安全功能以選用設備與現場設計為準。</p></article>
+          <article class="product-card"><div class="card-number">06 / SUPPORT</div><h3>產品與工程支援</h3><p>從前期需求確認到安裝後的維修協助，提供整合式服務窗口。</p></article>
+        </div>
+        <p class="product-footnote">※ 以上為產品特色方向說明，非所有規格與功能均適用於每一案件；實際內容以現場評估及正式報價為準。</p>
+      </div>
+    </section>
+
+    <section class="section" id="service">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHAT WE DO</div>
+          <h2>從第一個問題，到最後一道檢查。</h2>
+          <p>把產品與工程流程整合在一起，讓客戶在每個階段都清楚知道目前進度與下一步。</p>
+        </div>
+        <div class="service-grid">
+          <article class="service"><div class="service-icon">01</div><h3>需求諮詢與規劃</h3><p>了解使用情境、出入口條件與預期功能，初步討論可行方向。</p></article>
+          <article class="service"><div class="service-icon">02</div><h3>現場丈量與報價</h3><p>確認尺寸、環境與施工條件，整理需求並提供報價方案。</p></article>
+          <article class="service"><div class="service-icon">03</div><h3>工程施工與確認</h3><p>依確認內容安排施工，檢查安裝狀況與基本操作。</p></article>
+          <article class="service"><div class="service-icon">04</div><h3>售後維修與支援</h3><p>提供後續問題回報、維修處理與產品技術協助。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">PROJECT PROCESS</div>
+          <h2>一個案件，從需求到交付。</h2>
+          <p>流程透明、資訊清楚，讓客戶與合作夥伴掌握每個重要節點。</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step"><div class="num">STEP 01</div><h3>初步諮詢</h3><p>了解需求、用途與現場概況。</p></article>
+          <article class="process-step"><div class="num">STEP 02</div><h3>現場丈量</h3><p>確認尺寸、地面與安裝條件。</p></article>
+          <article class="process-step"><div class="num">STEP 03</div><h3>方案報價</h3><p>確認產品配置、施工內容與費用。</p></article>
+          <article class="process-step"><div class="num">STEP 04</div><h3>施工安裝</h3><p>依核定方案安排工程與品質確認。</p></article>
+          <article class="process-step"><div class="num">STEP 05</div><h3>交付服務</h3><p>確認操作方式，提供後續服務窗口。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">PROJECT STORIES</div>
+          <h2>不只展示成果，也呈現解決問題的過程。</h2>
+          <p>工程案例將以實際專案紀錄為核心，逐步整理需求、評估、規劃、施工與完工成果。</p>
+        </div>
+        <article class="case-card">
+          <div class="case-art"><div class="case-art-inner" aria-label="摺疊門概念示意圖"></div></div>
+          <div class="case-content">
+            <div class="eyebrow">CASE STUDY / 001</div>
+            <h3>電動摺疊門<br>從市場需求到工程實踐</h3>
+            <p>從觀察市場需求與產品機會開始，逐步投入產業技術學習，並參與產品規劃、現場丈量、報價、工程施工、品質確認、客戶溝通、售後維修與業務開發。</p>
+            <p>第一版先建立案例展示框架；後續可替換成實際施工前、中、後照片，並補上每個階段的決策與遇到的問題。</p>
+            <div class="case-tags"><span>市場需求</span><span>產品規劃</span><span>現場丈量</span><span>工程施工</span><span>售後服務</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="partner">
+      <div class="container">
+        <div class="partner-banner">
+          <div>
+            <div class="eyebrow">BUSINESS PARTNERSHIP</div>
+            <h2>尋找工程與產品合作夥伴。</h2>
+            <p>產品供應、馬達與零件合作、工程協作，歡迎提出合作需求。</p>
+          </div>
+          <a class="btn btn-dark" href="#contact">洽談合作 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">CONTACT SMARTE</div>
+            <h2>告訴我們你的需求。</h2>
+            <p>不論是產品詢問、現場丈量、工程服務或 B2B 合作，都可以先留下需求資訊。</p>
+          </div>
+          <div class="contact-detail">
+            <strong style="color:white">SMARTE 斯麥特電動摺疊門</strong><br>
+            產品諮詢・工程服務・合作洽談<br>
+            <span style="color:#8797aa">聯絡電話、官方 LINE、電子郵件與服務地區待補。</span>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="field"><label for="name">稱呼 *</label><input id="name" name="name" required placeholder="請輸入稱呼"></div>
+            <div class="field"><label for="phone">聯絡電話 *</label><input id="phone" name="phone" required placeholder="請輸入電話"></div>
+          </div>
+          <div class="field"><label for="type">洽詢類型 *</label>
+            <select id="type" name="type" required>
+              <option value="">請選擇</option><option>產品詢價</option><option>現場丈量／工程服務</option><option>售後維修</option><option>B2B 產品供應／合作</option><option>其他需求</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">需求說明</label><textarea id="message" name="message" placeholder="例如：安裝地點、出入口大約尺寸、希望了解的功能等"></textarea></div>
+          <button class="btn btn-primary" type="submit">整理洽詢內容 ↗</button>
+          <p class="form-hint">目前為純前端展示版，表單不會傳送資料。正式上線前需串接電子郵件、LINE 或後端服務。</p>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><span class="footer-brand">SMARTE</span>　斯麥特電動摺疊門</div>
+      <div>© <span id="year"></span> SMARTE. All rights reserved.</div>
+      <a class="back-top" href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const summary = [
+        `稱呼：${data.get("name")}`,
+        `電話：${data.get("phone")}`,
+        `洽詢類型：${data.get("type")}`,
+        `需求說明：${data.get("message") || "未填寫"}`
+      ].join("\\n");
+      const status = document.getElementById("formStatus");
+      status.style.display = "block";
+      status.textContent = "以下為本次輸入的洽詢內容（尚未送出）： " + summary.replaceAll("\\n", "｜");
+    });
+  </script>
+</body>
+</html>
